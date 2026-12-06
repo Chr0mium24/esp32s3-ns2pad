@@ -1,0 +1,71 @@
+menu "NS2 pad"
+
+    choice NS2PAD_DEFAULT_MODE
+        prompt "默认 USB 模式（没在 NVS 里记过模式时用）"
+        default NS2PAD_DEFAULT_HORI
+        config NS2PAD_DEFAULT_HORI
+            bool "HORI 式简单 HID（0F0D:0092，免握手）"
+        config NS2PAD_DEFAULT_PROCON
+            bool "有线 Switch Pro 手柄（057E:2009，带握手）"
+    endchoice
+
+    config NS2PAD_MODE_BUTTON_GPIO
+        int "切换模式的按键 GPIO（上电后 3 秒内、灯白色时按一下）"
+        default 0
+        help
+            默认 GPIO0 = DevKitC 上的 BOOT 键。不能「按住上电」：GPIO0 是启动脚，按住上电会进下载模式。
+
+    config NS2PAD_LED_GPIO
+        int "板载 WS2812 RGB 灯 GPIO（-1 = 不用）"
+        default 48
+        help
+            DevKitC-1 v1.0 是 48，v1.1 是 38；别家板子看丝印或原理图。
+
+    config NS2PAD_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+
+    config NS2PAD_WIFI_PASSWORD
+        string "Wi-Fi 密码"
+        default ""
+
+    config NS2PAD_DSU_HOST
+        string "DSU 服务端地址（pad2dsu 所在 Mac 的局域网 IP 或主机名）"
+        default "192.168.1.100"
+
+    config NS2PAD_DSU_PORT
+        int "DSU 端口"
+        default 26760
+
+    config NS2PAD_DSU_SLOT
+        int "订阅的 DSU 槽位"
+        default 0
+
+    config NS2PAD_NETCTL_PORT
+        int "Wi-Fi 日志 / 远程命令的 UDP 端口（单 USB 口板子靠它看日志、远程进下载模式）"
+        default 26762
+
+    config NS2PAD_HOME_COMBO
+        bool "Minus+Plus 同时按 = Home（pad2dsu 不发 Home 键）"
+        default y
+
+    config NS2PAD_RUMBLE_BACK
+        bool "Pro 模式下把 NS2 的震动转发回 pad2dsu（0x100003）"
+        default y
+
+    config NS2PAD_IMU_ACC_MAP
+        string "加速度轴映射：DSU 帧 → Pro 手柄原始 IMU 帧"
+        default "-y,x,-z"
+        help
+            out[i] = 符号 * in[轴]。默认值由 DSU 帧（pad_dsu.h：x 右 y 前 z 上，平放 (0,0,-1)）
+            和 Pro 手柄 IMU 原始帧（x 前 y 左 z 上，平放 z=+1G）推出来，没上真机核对过。
+
+    config NS2PAD_IMU_GYRO_MAP
+        string "陀螺仪轴映射：DSU 帧 → Pro 手柄原始 IMU 帧"
+        default "y,-x,-z"
+
+    config NS2PAD_STALE_MS
+        int "多久收不到 DSU 包就松开所有键（毫秒）"
+        default 500
+
+endmenu

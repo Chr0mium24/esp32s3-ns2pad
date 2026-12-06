@@ -1,0 +1,5 @@
+# 复制成 sdkconfig.local.defaults 再填（这个文件被 .gitignore 忽略）
+CONFIG_NS2PAD_WIFI_SSID="你的WiFi名"
+CONFIG_NS2PAD_WIFI_PASSWORD="你的WiFi密码"
+# 跑 pad2dsu（或 tools/dsu_relay.py）那台 Mac 的局域网 IP
+CONFIG_NS2PAD_DSU_HOST="192.168.1.100"

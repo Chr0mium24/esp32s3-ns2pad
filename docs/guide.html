@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Switch 2 遥控小板 · 操作指南</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  body { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; color: #222; font-size: 11pt; line-height: 1.65; }
+  h1 { font-size: 21pt; margin: 0 0 4px; }
+  .sub { color: #666; margin-bottom: 18px; }
+  h2 { font-size: 14.5pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #222; }
+  h3 { font-size: 12pt; margin: 16px 0 6px; }
+  ol, ul { padding-left: 1.4em; margin: 6px 0; }
+  li { margin: 3px 0; }
+  .notify { border-left: 4px solid #e8590c; background: #fff4e6; padding: 7px 12px; margin: 10px 0; border-radius: 3px; }
+  .notify b:first-child { color: #c2410c; }
+  .wait { border-left: 4px solid #1c7ed6; background: #e7f5ff; padding: 7px 12px; margin: 10px 0; border-radius: 3px; }
+  .warn { border-left: 4px solid #c92a2a; background: #fff5f5; padding: 7px 12px; margin: 10px 0; border-radius: 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10.5pt; }
+  th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f3f3; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; border: 1px solid #999; }
+  .notify, .wait, .warn, tr, figure { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  h3 + ol, h3 + p { break-before: avoid; }
+  .box { display: inline-block; border: 1px solid #999; border-radius: 3px; padding: 0 5px; font-size: 10pt; background: #fafafa; }
+  .check { list-style: none; padding-left: 0.2em; }
+  .check li::before { content: "☐ "; }
+  figure { margin: 8px 0 4px; text-align: center; }
+  figcaption { color: #666; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<h1>Switch 2 遥控小板 · 操作指南</h1>
+<div class="sub">给在 Switch 2 旁边帮忙的人。你只需要插线、按按钮、看屏幕、给我发消息；电脑上的操作都由我远程完成。</div>
+
+<h2>认识这块板子</h2>
+<figure>
+<svg width="600" height="190" viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" font-size="13">
+  <rect x="250" y="40" width="320" height="110" rx="6" fill="#2b2b2b"/>
+  <rect x="380" y="62" width="100" height="66" rx="3" fill="#bbb"/>
+  <text x="430" y="100" text-anchor="middle" fill="#333">芯片</text>
+  <rect x="230" y="83" width="30" height="24" rx="4" fill="#ccc" stroke="#666"/>
+  <text x="222" y="92" text-anchor="end">唯一的 USB-C 口</text>
+  <text x="222" y="110" text-anchor="end">先接 Mac 刷好，再改接 Switch 2</text>
+  <rect x="280" y="58" width="22" height="16" rx="3" fill="#eee"/>
+  <rect x="280" y="116" width="22" height="16" rx="3" fill="#eee"/>
+  <text x="308" y="70" fill="#fff" font-size="11">BOOT</text>
+  <text x="308" y="128" fill="#fff" font-size="11">RST</text>
+  <circle cx="530" cy="95" r="9" fill="#4dabf7" stroke="#fff" stroke-width="2"/>
+  <text x="530" y="28" text-anchor="middle">彩色小灯</text>
+  <line x1="530" y1="34" x2="530" y2="84" stroke="#666"/>
+  <text x="410" y="175" text-anchor="middle">两个小按钮：BOOT 和 RST（有的板子写 EN）</text>
+</svg>
+<figcaption>示意图，你的板子上位置可能不一样。如果你的板子有<b>两个</b> USB-C 口，看最后一页「两个口的板子」。</figcaption>
+</figure>
+
+<h2>一、安装（只做一次）</h2>
+<ol>
+  <li>用一根<b>能传数据</b>的 USB-C 线（不是只能充电的那种），把板子的 USB-C 口接到这台 Mac 上。</li>
+  <li>Mac 保持开机、联网，不要合上盖子。</li>
+</ol>
+<div class="notify"><b>👉 发消息告诉我：</b>「板子接好了」。如果我还不知道你那里的 Wi-Fi 名称和密码，也一起发给我。Wi-Fi 要用 2.4G 的（名字里带 5G 的不行）。</div>
+<div class="wait"><b>⏳ 等我回复</b>「刷好了」（大约 3 分钟）。期间不要拔线。<br>刷好后，板子上的小灯应该在<b>闪蓝色</b>，或者<b>亮蓝色</b>。<br>
+如果我说「进不去刷机」：<b>按住 BOOT 不放 → 按一下 RST → 松开 BOOT</b>，然后告诉我「按好了」。整个过程只有这里需要这样按。</div>
+
+<p>安装到这里就结束了。刷好以后板子靠 Wi-Fi 跟我通信，<b>线从 Mac 上拔掉也没关系</b>。下面的「使用说明」每一步都很短，按顺序做，做完一步告诉我一次。</p>
+
+<h2>小灯的意思（随时可以对照）</h2>
+<table>
+  <tr><th style="width:34%">看到的灯</th><th>意思</th></tr>
+  <tr><td><span class="dot" style="background:#fff"></span>白色（刚开机头 3 秒）</td><td>这时按一下 BOOT 可以「换模式」，后面会用到</td></tr>
+  <tr><td><span class="dot" style="background:#4dabf7"></span>蓝色</td><td>模式一</td></tr>
+  <tr><td><span class="dot" style="background:#51cf66"></span>绿色</td><td>模式二</td></tr>
+  <tr><td>慢慢闪（亮 1 秒、灭 1 秒）</td><td>还没连上 Wi-Fi</td></tr>
+  <tr><td>快速闪</td><td>Wi-Fi 好了，在等我这边发信号</td></tr>
+  <tr><td>一直亮</td><td>正常工作。<b>比较暗</b> = 还没和 Switch 2 接上；<b>比较亮</b> = 已经和 Switch 2 接上了</td></tr>
+  <tr><td>完全不亮</td><td>有的板子没有这盏灯，没关系，告诉我一声就行</td></tr>
+</table>
+
+<h2>二、使用说明</h2>
+
+<h3>第 1 步：开始（模式一，蓝灯）</h3>
+<div class="notify"><b>👉 发消息告诉我：</b>「准备好测试了」。</div>
+<div class="wait"><b>⏳ 等我回复</b>「开始」。这时板子的灯应该变成<b>蓝色常亮（偏暗）</b>。如果一直在闪，告诉我是慢闪还是快闪。</div>
+<ol>
+  <li>把那根线<b>从 Mac 上拔下来</b>，改插到 <b>Switch 2 底座</b>的 USB 口上（主机侧面的 USB-C 口也可以）。板子由 Switch 2 供电，会重新开机，等灯重新亮起来。</li>
+  <li>Switch 2 屏幕打开，回到主页。</li>
+  <li>灯应该变得<b>更亮</b>。</li>
+  <li>在 Switch 2 上进入「手柄」→「更改握法/顺序」。</li>
+  <li>不用碰任何东西，<b>看屏幕 15 秒</b>。板子会自己一直按键，每秒换一个：A、B、X、Y、方向键上、摇杆右、摇杆上、L+R 一起按、松开，然后循环。</li>
+</ol>
+<div class="notify"><b>👉 发消息告诉我</b>你看到的是哪一种（最好拍一段 10 秒左右的视频）：
+<ul class="check">
+  <li>屏幕上出现了一个新手柄，或者光标在自己动</li>
+  <li>屏幕没反应，但灯变亮了</li>
+  <li>屏幕没反应，灯也没变亮</li>
+  <li>Switch 2 弹出了提示（拍下提示的内容）</li>
+</ul></div>
+
+<h3>第 2 步：换成模式二（绿灯）</h3>
+<p>不管第 1 步结果怎么样，都做这一步。</p>
+<ol>
+  <li>在 Switch 2 上进入「设置」→ 手柄相关的那一栏，找到 <b>「Pro 手柄有线通信」</b>（名字可能略有不同），把它<b>打开</b>。</li>
+  <li>线保持插在 Switch 2 上。告诉我「设置打开了」。</li>
+  <li><b>我在远处切换</b>，你不用按键。板子会自己重启一次，之后灯变成<b>绿色</b>。</li>
+</ol>
+<p>如果我说「请手动切」：<b>按一下 RST</b>（按完马上松开），等小灯变成<b>白色</b>（大约半秒），在<b>白灯亮着的 3 秒内，按一下 BOOT</b>。</p>
+<div class="warn"><b>⚠ 手动切的时候注意：</b>不要在按着 BOOT 的时候按 RST，那样会进入「刷机状态」，灯不亮、也没有反应。万一进了这个状态，单独按一下 RST 就能恢复。<br>
+如果灯又变回蓝色，说明 BOOT 按晚了，重新按一次 RST，这次早一点按 BOOT。</div>
+<div class="notify"><b>👉 发消息告诉我：</b>「换好了，绿灯」。然后跟第 1 步一样，在「更改握法/顺序」界面看 15 秒，告诉我看到的是哪一种（同样最好拍视频）。</div>
+
+<h3>第 3 步：换成真手柄</h3>
+<div class="wait"><b>⏳ 等我说</b>「换真手柄了」。之后板子就不会自己按键了，改成由我在远处按手柄。</div>
+<ol>
+  <li>灯保持<b>常亮</b>（如果在快闪，告诉我）。</li>
+  <li>Switch 2 停在我指定的界面，我会在消息里告诉你是哪一个。</li>
+  <li>我会说「现在按 A」「现在推左摇杆」之类的话，你看屏幕有没有对应的反应。</li>
+</ol>
+<div class="notify"><b>👉 每次都告诉我：</b>屏幕上的反应对不对、慢不慢。按了没反应、反应成了别的键、或者感觉明显慢半拍，都要说。<br>
+最方便的是<b>开视频通话，镜头对着电视</b>，我就能直接看到。</div>
+
+<h3>第 4 步：震动测试（在绿灯模式下做）</h3>
+<ol>
+  <li>在 Switch 2 上进入「手柄」→「寻找手柄」（或者类似的、会让手柄震动的功能），选中屏幕上出现的那个手柄。</li>
+  <li>选中后马上告诉我。我会看我这边的手柄有没有震。</li>
+</ol>
+<div class="notify"><b>👉 告诉我：</b>「我点了寻找手柄」，以及点的时间。如果屏幕上有好几个手柄，告诉我你选的是哪一个（拍照）。</div>
+
+<h3>第 5 步：体感测试（在绿灯模式下做）</h3>
+<ol>
+  <li>进入「设置」→「手柄」→「校准体感操作」，或者我指定的一个游戏。</li>
+  <li>我会在远处转动手柄（比如向左转、向上抬），你看屏幕上的画面或指针往哪边动。</li>
+</ol>
+<div class="notify"><b>👉 告诉我：</b>我说「向左转」的时候，画面实际往哪边动：左 / 右 / 上 / 下 / 不动。</div>
+
+<h3>第 6 步：结束</h3>
+<div class="wait"><b>⏳ 等我说</b>「可以拔了」，再拔线。<br>
+中途如果我说「插回电脑」（要改程序），就把线从 Switch 2 拔下来，插回 Mac，然后告诉我。</div>
+
+<div style="break-inside: avoid">
+<h2>遇到问题</h2>
+<table>
+  <tr><th style="width:38%">情况</th><th>怎么办</th></tr>
+  <tr><td>灯一直慢闪</td><td>没连上 Wi-Fi。把 Wi-Fi 名称和密码再发我一遍，确认是 2.4G 的</td></tr>
+  <tr><td>灯一直快闪</td><td>告诉我就行，是我这边的问题</td></tr>
+  <tr><td>接上 Switch 2 后灯没有变亮</td><td>换一根线试试（很多线只能充电），或者换插 Switch 2 的另一个 USB 口</td></tr>
+  <tr><td>灯不亮、没有任何反应</td><td>按一下 RST。还是不亮就拍一张板子的照片发我</td></tr>
+  <tr><td>Switch 2 上手柄乱动、停不下来</td><td>直接把板子的线从 Switch 2 上拔掉，然后告诉我</td></tr>
+  <tr><td>不确定该干什么</td><td>什么都别按，给我发消息，附一张照片</td></tr>
+</table>
+</div>
+
+<h3>两个口的板子</h3>
+<p>如果板子上有两个 USB-C 口（丝印一个是 UART 或 COM，一个是 USB），步骤基本一样，只是线不用来回换：</p>
+<ul>
+  <li>UART/COM 口一直接 Mac。</li>
+  <li>「接 Switch 2」那一步，用另一根线把 USB 口接到 Switch 2。</li>
+  <li>结束时先拔 Switch 2 那根，再拔 Mac 那根。</li>
+</ul>
+
+<p style="color:#666; margin-top:18px">一般不用碰按钮，换模式、重新刷程序都由我在远处操作。只有我明确让你按时才按：<span class="box">RST</span> 是重新开机，<span class="box">BOOT</span> 只在白灯亮着时按，或者在「进不去刷机」时配合 RST 按。</p>
+
+</body>
+</html>
